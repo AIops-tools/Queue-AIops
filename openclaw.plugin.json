@@ -1,6 +1,6 @@
 {
   "id": "queue-aiops",
-  "name": "Queue AIops",
+  "name": "Redis / RabbitMQ Operations",
   "description": "Governed redis + rabbitmq ops: memory/latency/backlog/churn RCA, policies. 28 tools.",
   "skills": [
     "./skills"
