@@ -21,12 +21,13 @@ from typing import Any, Optional
 
 import httpx
 import redis
-from mcp.server import MCPServer
 
 from queue_aiops import __version__
 from queue_aiops.config import load_config
 from queue_aiops.connection import ConnectionManager, QueueApiError
 from queue_aiops.governance import mark_unknown, sanitize
+from queue_aiops.governance.outcome import ExecutionErrorList, ExecutionErrorText
+from queue_aiops.mcp_server._protocol import OutcomeMCPServer
 
 logger = logging.getLogger(__name__)
 
@@ -93,16 +94,20 @@ def tool_errors(shape: str = "dict") -> Callable:
                 return func(*args, **kwargs)
             except Exception as e:  # noqa: BLE001 — sanitised below
                 msg = _safe_error(e, name)
-                if shape == "list":
-                    return [{"error": msg, "hint": _DOCTOR_HINT}]
-                if shape == "str":
-                    return f"Error: {msg} {_DOCTOR_HINT}"
                 payload = {"error": msg, "hint": _DOCTOR_HINT}
                 # Flatten the exception into a dict and its type is gone
                 # for good — so classify here, while it is still known,
                 # whether the operation may nonetheless have taken effect.
-                if isinstance(e, _UNDETERMINED_ERRORS):
-                    return mark_unknown(payload)
+                unknown = isinstance(e, _UNDETERMINED_ERRORS)
+                if unknown:
+                    payload = mark_unknown(payload)
+                if shape == "list":
+                    return ExecutionErrorList([payload])
+                if shape == "str":
+                    text = f"Error: {msg} {_DOCTOR_HINT}"
+                    if unknown:
+                        text += f" {payload['note']}"
+                    return ExecutionErrorText(text, unknown=unknown)
                 return payload
 
         return wrapper
@@ -110,7 +115,7 @@ def tool_errors(shape: str = "dict") -> Callable:
     return decorator
 
 
-mcp = MCPServer(
+mcp = OutcomeMCPServer(
     "queue-aiops",
     version=__version__,
     instructions=(
