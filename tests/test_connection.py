@@ -113,9 +113,10 @@ def test_rabbit_empty_body_returns_empty_dict():
 
 
 @pytest.mark.unit
-def test_rabbit_non_json_body_returns_empty_dict():
+def test_rabbit_non_json_body_raises():
     conn = rabbit_conn({("GET", "/api/x"): FakeResponse(200, payload=None, text="<html>")})
-    assert conn.get("/api/x") == {}
+    with pytest.raises(QueueApiError):
+        conn.get("/api/x")
 
 
 @pytest.mark.unit
