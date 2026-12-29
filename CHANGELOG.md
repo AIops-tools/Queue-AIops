@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.12.4 — 2026-12-29
+
+- Declare sensitive configuration/query bodies and values at the MCP and applicable direct CLI audit call sites; new audit parameters use the existing redactor. Raw input still reaches the operation unchanged.
+- Add 3 privacy regressions covering 1 MCP field cases and 0 direct CLI cases, including pending write intents and completion outcomes where applicable.
+- Preserve authorization, risk levels, budgets, operation results, undo behavior and historical audit/undo data.
+
 ## v0.12.3 — 2026-12-29
 
 - Add bounded `secret set --stdin` input, retain hidden prompts and legacy `--value` compatibility, and warn about command-line exposure on stderr. Reject invalid or conflicting stdin before unlocking the credential store.

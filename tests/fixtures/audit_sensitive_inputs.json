@@ -1,0 +1,16 @@
+{
+  "mcp": [
+    {
+      "module": "writes",
+      "function": "redis_config_set",
+      "operation": "config_set",
+      "field": "value",
+      "kwargs": {
+        "parameter": "logfile",
+        "value": "/tmp/__PRIVATE_INPUT__"
+      },
+      "guards": []
+    }
+  ],
+  "cli": []
+}

@@ -127,7 +127,7 @@ def _delete_policy_undo(params: dict[str, Any], result: Any) -> Optional[dict]:
 
 
 @mcp.tool()
-@governed_tool(risk_level="medium", undo=_config_set_undo)
+@governed_tool(risk_level="medium", undo=_config_set_undo, sensitive_params=["value"])
 @tool_errors("dict")
 def redis_config_set(
     parameter: str,

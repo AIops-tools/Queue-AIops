@@ -1,5 +1,12 @@
 # Live verification status
 
+## Audit input privacy — v0.12.4 (2026-12-29)
+
+- Local regressions exercise 1 MCP sensitive-field cases and 0 direct CLI cases (3 tests). Fields: `value`.
+- The same tests fail against the previous released source in an isolated Git archive; the operation receives the original input and new audit parameter values are `***`. Pending intents and final outcomes are checked for applicable write paths. Synthetic operation probes isolate the existing audit integration; this is not a new live-platform verification.
+- Only caller declarations and the CLI decorator factory changed. The vendored governance files are byte-for-byte unchanged. Existing authorization, risk, budget and undo semantics are retained.
+- This change does not rewrite old audit rows, protect terminal/client transcripts or encrypt raw undo snapshots. Keep existing local file protections and retention procedures.
+
 This document records what has and has not been validated against real Redis /
 RabbitMQ servers, so the maturity claim is auditable rather than a vibe.
 
