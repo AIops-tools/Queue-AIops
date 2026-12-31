@@ -69,8 +69,7 @@ parameter names are validated against a strict pattern before reaching the
 wire.
 
 ### SSL/TLS Verification
-`verify_ssl` defaults to true when TLS is enabled; disable only for self-signed
-lab certificates.
+`verify_ssl` defaults to true when TLS is enabled; trust the issuing CA and keep verification enabled.
 
 ### Prompt-Injection Protection
 All broker-returned text (key names, client addresses, slowlog commands, queue

@@ -164,20 +164,23 @@ authorize** whether a write may happen (see above):
   "mcpServers": {
     "queue-aiops": {
       "command": "uvx",
-      "args": ["--from", "queue-aiops", "queue-aiops-mcp"],
-      "env": {
-        "QUEUE_AIOPS_MASTER_PASSWORD": "your-master-password"
-      }
+      "args": [
+        "--from",
+        "queue-aiops==0.12.6",
+        "queue-aiops-mcp"
+      ]
     }
   }
 }
 ```
 
-> **env-block caveat**: MCP clients launch the server with a *minimal*
-> environment — your shell profile is not sourced. Anything the server needs
-> (`QUEUE_AIOPS_MASTER_PASSWORD`, a relocated `QUEUE_AIOPS_HOME`, and any
-> optional `QUEUE_AUDIT_APPROVED_BY`/`QUEUE_AUDIT_RATIONALE` audit annotations)
-> must be set in the `env` block above, not just in your terminal.
+If the server needs to unlock `secrets.enc`, inject `QUEUE_AIOPS_MASTER_PASSWORD`
+at launch from a secret manager or a protected launcher. Check that the MCP
+client passes it to the server. Keep the value out of client JSON, shell
+history and logs. Restrict access to the process environment and its children.
+Client settings, legacy files and backups can contain plaintext even when
+the store is encrypted. Rotate exposed credentials and secure or remove old copies.
+
 
 Or, with the package installed: `queue-aiops mcp`.
 

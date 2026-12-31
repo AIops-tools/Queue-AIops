@@ -11,7 +11,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "queue-aiops==0.12.5",
+        "queue-aiops==0.12.6",
         "queue-aiops-mcp"
       ]
     }
